@@ -11,21 +11,26 @@
     <message>
         <location filename="../editor/AssetLibrary.qml" line="117"/>
         <source>Import</source>
-        <translation type="unfinished"></translation>
+        <translation>読み込み</translation>
     </message>
     <message>
         <location filename="../editor/AssetLibrary.qml" line="192"/>
         <source>Import New</source>
-        <translation type="unfinished"></translation>
+        <translation>メディア読み込み</translation>
     </message>
     <message>
         <location filename="../editor/AssetLibrary.qml" line="204"/>
         <source>Total assets imported: 0</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">全てのメディア読み込んだのは</translation>
     </message>
 </context>
 <context>
     <name>EditorWindow</name>
+    <message>
+        <location filename="../editor/EditorWindow.qml" line="12"/>
+        <source>Reimei Editor</source>
+        <translation type="unfinished">れいめい</translation>
+    </message>
     <message>
         <location filename="../editor/EditorWindow.qml" line="123"/>
         <source>Reimei</source>
@@ -39,12 +44,12 @@
     <message>
         <location filename="../editor/EditorWindow.qml" line="166"/>
         <source>Edit</source>
-        <translation type="unfinished">エデイット</translation>
+        <translation>編集</translation>
     </message>
     <message>
         <location filename="../editor/EditorWindow.qml" line="181"/>
         <source>View</source>
-        <translation type="unfinished"></translation>
+        <translation>表示</translation>
     </message>
     <message>
         <location filename="../editor/EditorWindow.qml" line="206"/>

@@ -9,7 +9,7 @@ import "AssetLibrary"
 
 Window {
 	id: window
-	title: "Reimei Editor"
+	title: qsTr("Reimei Editor")
 	visible: true
 	width: 1280
 	height: 700

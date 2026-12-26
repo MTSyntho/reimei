@@ -6,7 +6,7 @@
     <message>
         <location filename="../editor/AssetLibrary.qml" line="58"/>
         <source>Master</source>
-        <translation type="unfinished"></translation>
+        <translation>マスター</translation>
     </message>
     <message>
         <location filename="../editor/AssetLibrary.qml" line="117"/>
@@ -29,17 +29,17 @@
     <message>
         <location filename="../editor/EditorWindow.qml" line="123"/>
         <source>Reimei</source>
-        <translation type="unfinished">れいめい</translation>
+        <translation>れいめい</translation>
     </message>
     <message>
         <location filename="../editor/EditorWindow.qml" line="151"/>
         <source>File</source>
-        <translation type="unfinished"></translation>
+        <translation>ファイル</translation>
     </message>
     <message>
         <location filename="../editor/EditorWindow.qml" line="166"/>
         <source>Edit</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">エデイット</translation>
     </message>
     <message>
         <location filename="../editor/EditorWindow.qml" line="181"/>
@@ -54,7 +54,7 @@
     <message>
         <location filename="../editor/EditorWindow.qml" line="235"/>
         <source>Export</source>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">出力</translation>
     </message>
 </context>
 <context>

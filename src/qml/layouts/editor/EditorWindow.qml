@@ -142,12 +142,14 @@ Window {
 	    	x: 98
 
 	    	Rectangle {
-	    		width: 37
+	    		// width: 20 + text.width
+	    		width: 60 // bandaid solution to jp
 	    		height: parent.height
 	    		color: "#00ffffff"
 	    		// color: "#0Cffffff"
 
 	    		Text {
+	    			// id: text
 	    			text: qsTr("File")
 	    			color: Reimei.textColor
 	    			font.pixelSize: 12
@@ -158,7 +160,8 @@ Window {
 	    	}
 
 	    	Rectangle {
-	    		width: 37
+	    		// width: 37
+	    		width: 60 // bandaid solution to jp
 	    		height: parent.height
 	    		color: "#00ffffff"
 
@@ -173,7 +176,7 @@ Window {
 	    	}
 
 	    	Rectangle {
-	    		width: 37
+	    		width: 60 // bandaid solution to jp
 	    		height: parent.height
 	    		color: "#00ffffff"
 
@@ -189,7 +192,7 @@ Window {
 	    }
 
 		Text {
-			text: "Project Name"
+			text: qsTr("Project Name") // youll prolly never see this honestly, if you do then i think youre just doomed-
 			color: Reimei.textColor
 			font.pixelSize: 12
 			font.family: instrumentSans.name

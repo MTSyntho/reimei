@@ -37,29 +37,34 @@
         <translation>れいめい</translation>
     </message>
     <message>
-        <location filename="../editor/EditorWindow.qml" line="151"/>
+        <location filename="../editor/EditorWindow.qml" line="153"/>
         <source>File</source>
         <translation>ファイル</translation>
     </message>
     <message>
-        <location filename="../editor/EditorWindow.qml" line="166"/>
+        <location filename="../editor/EditorWindow.qml" line="169"/>
         <source>Edit</source>
         <translation>編集</translation>
     </message>
     <message>
-        <location filename="../editor/EditorWindow.qml" line="181"/>
+        <location filename="../editor/EditorWindow.qml" line="184"/>
         <source>View</source>
         <translation>表示</translation>
     </message>
     <message>
-        <location filename="../editor/EditorWindow.qml" line="206"/>
+        <location filename="../editor/EditorWindow.qml" line="195"/>
+        <source>Project Name</source>
+        <translation>プロジェクト名</translation>
+    </message>
+    <message>
+        <location filename="../editor/EditorWindow.qml" line="209"/>
         <source>Last save was @ 25:00</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../editor/EditorWindow.qml" line="235"/>
+        <location filename="../editor/EditorWindow.qml" line="238"/>
         <source>Export</source>
-        <translation type="unfinished">出力</translation>
+        <translation>出力</translation>
     </message>
 </context>
 <context>

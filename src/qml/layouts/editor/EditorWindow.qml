@@ -106,7 +106,7 @@ Window {
 
 
 	Rectangle {
-		id: "titlebar"
+		id: titlebar
 		width: parent.width
 		height: 35
 		color: Reimei.titlebarColor
@@ -120,7 +120,7 @@ Window {
 	    	x: 16
 
 	    	Text {
-	    		text: "Reimei"
+	    		text: qsTr("Reimei")
 	    		color: Reimei.textColor
 	    		font.pixelSize: 12
 	    		font.family: instrumentSans.name
@@ -148,7 +148,7 @@ Window {
 	    		// color: "#0Cffffff"
 
 	    		Text {
-	    			text: "File"
+	    			text: qsTr("File")
 	    			color: Reimei.textColor
 	    			font.pixelSize: 12
 	    			font.family: plusJakarta.name
@@ -163,7 +163,7 @@ Window {
 	    		color: "#00ffffff"
 
 	    		Text {
-	    			text: "Edit"
+	    			text: qsTr("Edit")
 	    			color: Reimei.textColor
 	    			font.pixelSize: 12
 	    			font.family: plusJakarta.name
@@ -178,7 +178,7 @@ Window {
 	    		color: "#00ffffff"
 
 	    		Text {
-	    			text: "View"
+	    			text: qsTr("View")
 	    			color: Reimei.textColor
 	    			font.pixelSize: 12
 	    			font.family: plusJakarta.name
@@ -203,7 +203,7 @@ Window {
 		}
 
 		Text {
-			text: "Last save was @ 25:00"
+			text: qsTr("Last save was @ 25:00")
 			color: "#2Dffffff"
 			font.pixelSize: 10
 			font.family: plusJakarta.name
@@ -232,7 +232,7 @@ Window {
 					anchors.horizontalCenter: parent.horizontalCenter
 
 		    	Text {
-		    		text: "Export"
+		    		text: qsTr("Export")
 		    		color: Reimei.textColor
 		    		font.pixelSize: 12
 		    		font.family: plusJakarta.name

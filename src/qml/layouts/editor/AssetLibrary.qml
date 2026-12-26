@@ -55,7 +55,7 @@ Column {
 			}
 
 			Text {
-				text: "Master"
+				text: qsTr("Master") // マスターｗｗ ( ive been watching too many ancient miku MMD videos, very cool you should watch them now, right now. )
 				font.family: plusJakarta.name
 				color: Reimei.textColor
 				font.pixelSize: 12
@@ -114,7 +114,7 @@ Column {
 
 		FileDialog {
 			id: assetLibraryFileDialog
-			acceptLabel: "Import"
+			acceptLabel: qsTr("Import")
 			currentFolder: StandardPaths.standardLocations(StandardPaths.MoviesLocation)[0]
 			fileMode: FileDialog.OpenFiles
     		nameFilters: [ 
@@ -189,7 +189,7 @@ Column {
 
 
 						Text {
-							text: "Import New"
+							text: qsTr("Import New")
 							color: Reimei.textColor
 							font.pixelSize: 10
 							font.family: plusJakarta.name
@@ -201,7 +201,7 @@ Column {
 
 
 				Text {
-					text: "Total assets imported: 0"
+					text: qsTr("Total assets imported: 0")
 					color: Reimei.textColor
 					font.pixelSize: 10
 					x: parent.width - width

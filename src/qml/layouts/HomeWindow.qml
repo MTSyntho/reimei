@@ -49,7 +49,7 @@ Window {
 	    }
 
 		Rectangle {
-			id: "titlebar"
+			id: titlebar
 			width: parent.width
 			height: 35
 			color: Reimei.titlebarColor

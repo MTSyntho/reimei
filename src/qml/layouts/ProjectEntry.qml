@@ -84,7 +84,7 @@ Button {
 			}
 
 			Text {
-				text: "Last edited: 25:00"
+				text: qsTr("Last edited: 25:00")
 				width: 166
 				font.pixelSize: 12
 				color: "#21ffffff"

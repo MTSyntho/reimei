@@ -9,7 +9,7 @@ import "editor"
 
 Window {
 	id: mainWindow
-	title: "Reimei Editor"
+	title: qsTr("Reimei Editor")
 	visible: true
 	width: 960
 	height: 720
@@ -59,7 +59,7 @@ Window {
 
 
 			Text {
-				text: "Reimei"
+				text: qsTr("Reimei")
 				color: Reimei.textColor
 				font.pixelSize: 12
 				font.family: instrumentSans.name
@@ -74,7 +74,7 @@ Window {
 			width: parent.width - 84
 
 			Text {
-				text: "My Projects"
+				text: qsTr("My Projects")
 				color: Reimei.textColor
 				font.pixelSize: 32
 				font.weight: Font.Bold
@@ -94,7 +94,7 @@ Window {
 
 
 				Text {
-					text: "Create New"
+					text: qsTr("Create New")
 					color: Reimei.textColor
 					font.pixelSize: 10
 					font.family: plusJakarta.name

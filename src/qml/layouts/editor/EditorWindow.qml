@@ -27,12 +27,12 @@ Window {
 						"clipName": "Clip1.mp4",
 						"clipPosition": 0.4,
 						"clipDuration": 3
-				  	},
+					},
 					{
 						"clipName": "Clip the second coming.mp4",
 						"clipPosition": 12,
 						"clipDuration": 7
-				  	}
+					}
 				],
 				[
 					{
@@ -51,15 +51,15 @@ Window {
 			]
 		}'
 
-    FontLoader { 
-        id: instrumentSans
-        source: "../../assets/fonts/InstrumentSans/InstrumentSans-VariableFont_wdth,wght.ttf" 
-    }
+	FontLoader { 
+		id: instrumentSans
+		source: "../../assets/fonts/InstrumentSans/InstrumentSans-VariableFont_wdth,wght.ttf" 
+	}
 
-    FontLoader { 
-        id: plusJakarta
-        source: "../../assets/fonts/PlusJakartaSans/PlusJakartaSans-VariableFont_wght.ttf" 
-    }  
+	FontLoader { 
+		id: plusJakarta
+		source: "../../assets/fonts/PlusJakartaSans/PlusJakartaSans-VariableFont_wght.ttf" 
+	}  
 
 	Component {
 		id: assetPreviewComponent
@@ -68,41 +68,41 @@ Window {
 		}
 	}
 
-    Item {
-    	id: playbackState
+	Item {
+		id: playbackState
 
-    	function play() {
-    		isPlaying = true;
-    	}
+		function play() {
+			isPlaying = true;
+		}
 
-      	function pause() {
-    		isPlaying = false;
-    	}
+		function pause() {
+			isPlaying = false;
+		}
 
-    	function backFrame() {
-    		Global.currentTime -= ( 1 / Global.frameRate )
-    	}
+		function backFrame() {
+			Global.currentTime -= ( 1 / Global.frameRate )
+		}
 
-    	function forwardFrame() {
-    		Global.currentTime += ( 1 / Global.frameRate )
-    	}
+		function forwardFrame() {
+			Global.currentTime += ( 1 / Global.frameRate )
+		}
 
-    	function skipBack() {
-    		// Global.currentTime -= 3
-    		Global.currentTime = Math.max( 0, Global.currentTime - 3 )
-    	}
+		function skipBack() {
+			// Global.currentTime -= 3
+			Global.currentTime = Math.max( 0, Global.currentTime - 3 )
+		}
 
-    	function skipForward() {
-    		// Global.currentTime += 3
-    		Global.currentTime = Math.min( Global.projectLength, Global.currentTime + 3 )
-    	}
+		function skipForward() {
+			// Global.currentTime += 3
+			Global.currentTime = Math.min( Global.projectLength, Global.currentTime + 3 )
+		}
 
-    	function getFormattedTime(seconds) {
-    		// return Math.floor(seconds / 60) + ":" + Math.floor(seconds % 60)
-    		return ("0" + Math.floor(seconds / 3600)).slice(-2) + ":" + ("0" + Math.floor( ( seconds % 3600 ) / 60 )).slice(-2) + ":" + ("0" + Math.floor(seconds % 60)).slice(-2)
-    	}
+		function getFormattedTime(seconds) {
+			// return Math.floor(seconds / 60) + ":" + Math.floor(seconds % 60)
+			return ("0" + Math.floor(seconds / 3600)).slice(-2) + ":" + ("0" + Math.floor( ( seconds % 3600 ) / 60 )).slice(-2) + ":" + ("0" + Math.floor(seconds % 60)).slice(-2)
+		}
 
-    }
+	}
 
 
 	Rectangle {
@@ -113,83 +113,116 @@ Window {
 		border.width: 1
 		border.color: Reimei.borderColor
 
-	    Row {
-	    	width: 85 - 16
-	    	height: parent.height
-	    	spacing: 12
-	    	x: 16
+		Row {
+			width: 85 - 16
+			height: parent.height
+			spacing: 12
+			x: 16
 
-	    	Text {
-	    		text: qsTr("Reimei")
-	    		color: Reimei.textColor
-	    		font.pixelSize: 12
-	    		font.family: instrumentSans.name
+			Text {
+				text: qsTr("Reimei")
+				color: Reimei.textColor
+				font.pixelSize: 12
+				font.family: instrumentSans.name
 				anchors.verticalCenter: parent.verticalCenter
-	    	}
-	    }
+			}
+		}
 
-	    Rectangle {
-	    	width: 1
-	    	height: 12
-	    	color: "#20ffffff"
-	    	x: 93
+		Rectangle {
+			width: 1
+			height: 12
+			color: "#20ffffff"
+			x: 93
 			anchors.verticalCenter: parent.verticalCenter
-	    }
+		}
 
-	    Row {
-	    	width: 123
-	    	height: parent.height
-	    	x: 98
+		Row {
+			width: 123
+			height: parent.height
+			x: 98
 
-	    	Rectangle {
-	    		// width: 20 + text.width
-	    		width: 60 // bandaid solution to jp
-	    		height: parent.height
-	    		color: "#00ffffff"
-	    		// color: "#0Cffffff"
+			// Rectangle {
+			// 	// width: 20 + text.width
+			// 	width: 60 // bandaid solution to jp
+			// 	height: parent.height
+			// 	color: "#00ffffff"
+			// 	// color: "#0Cffffff"
 
-	    		Text {
-	    			// id: text
-	    			text: qsTr("File")
-	    			color: Reimei.textColor
-	    			font.pixelSize: 12
-	    			font.family: plusJakarta.name
-					anchors.verticalCenter: parent.verticalCenter
-					anchors.horizontalCenter: parent.horizontalCenter
-	    		}
-	    	}
+			// 	Text {
+			// 		// id: text
+			// 		text: qsTr("File")
+			// 		color: Reimei.textColor
+			// 		font.pixelSize: 12
+			// 		font.family: plusJakarta.name
+			// 		anchors.verticalCenter: parent.verticalCenter
+			// 		anchors.horizontalCenter: parent.horizontalCenter
+			// 	}
+			// }
 
-	    	Rectangle {
-	    		// width: 37
-	    		width: 60 // bandaid solution to jp
-	    		height: parent.height
-	    		color: "#00ffffff"
+			Button {
+				// minimumWidth: 37
+				implicitWidth: Math.max( 37, implicitContentWidth + leftPadding + rightPadding )
+				height: parent.height
+				leftPadding: 10
+				rightPadding: 10
 
-	    		Text {
-	    			text: qsTr("Edit")
-	    			color: Reimei.textColor
-	    			font.pixelSize: 12
-	    			font.family: plusJakarta.name
-					anchors.verticalCenter: parent.verticalCenter
-					anchors.horizontalCenter: parent.horizontalCenter
-	    		}
-	    	}
+				background: Rectangle {
+					color: "#00ffffff"
+					// color: "#0Cffffff"
+				}
 
-	    	Rectangle {
-	    		width: 60 // bandaid solution to jp
-	    		height: parent.height
-	    		color: "#00ffffff"
+				contentItem: Text {
+    				text: qsTr("File")
+					color: Reimei.textColor
+					font.pixelSize: 12
+					font.family: plusJakarta.name
+					horizontalAlignment: Text.AlignHCenter
+					verticalAlignment: Text.AlignVCenter
+				}
+			}
 
-	    		Text {
-	    			text: qsTr("View")
-	    			color: Reimei.textColor
-	    			font.pixelSize: 12
-	    			font.family: plusJakarta.name
-					anchors.verticalCenter: parent.verticalCenter
-					anchors.horizontalCenter: parent.horizontalCenter
-	    		}
-	    	}
-	    }
+			Button {
+				// minimumWidth: 37
+				implicitWidth: Math.max( 37, implicitContentWidth + leftPadding + rightPadding )
+				height: parent.height
+				leftPadding: 10
+				rightPadding: 10
+
+				background: Rectangle {
+					color: "#00ffffff"
+				}
+
+				contentItem: Text {
+    				text: qsTr("Edit")
+					color: Reimei.textColor
+					font.pixelSize: 12
+					font.family: plusJakarta.name
+					horizontalAlignment: Text.AlignHCenter
+					verticalAlignment: Text.AlignVCenter
+				}
+			}
+
+			Button {
+				// minimumWidth: 37
+				implicitWidth: Math.max( 37, implicitContentWidth + leftPadding + rightPadding )
+				height: parent.height
+				leftPadding: 10
+				rightPadding: 10
+
+				background: Rectangle {
+					color: "#00ffffff"
+				}
+
+				contentItem: Text {
+    				text: qsTr("View")
+					color: Reimei.textColor
+					font.pixelSize: 12
+					font.family: plusJakarta.name
+					horizontalAlignment: Text.AlignHCenter
+					verticalAlignment: Text.AlignVCenter
+				}
+			}
+		}
 
 		Text {
 			text: qsTr("Project Name") // youll prolly never see this honestly, if you do then i think youre just doomed-
@@ -226,27 +259,27 @@ Window {
 		Rectangle {
 			width: 90
 			height: parent.height
-	    	color: "#0Cffffff"
-	    	x: parent.width - width
+			color: "#0Cffffff"
+			x: parent.width - width
 
-	    	Row {
-	    		spacing: 4
+			Row {
+				spacing: 4
 					anchors.verticalCenter: parent.verticalCenter
 					anchors.horizontalCenter: parent.horizontalCenter
 
-		    	Text {
-		    		text: qsTr("Export")
-		    		color: Reimei.textColor
-		    		font.pixelSize: 12
-		    		font.family: plusJakarta.name
-		    	}
+				Text {
+					text: qsTr("Export")
+					color: Reimei.textColor
+					font.pixelSize: 12
+					font.family: plusJakarta.name
+				}
 
-		    	Image {
-		    		width: 16
-		    		height: 16
-		    		source: "../../assets/icons/export.svg"
-		    	}
-		    }
+				Image {
+					width: 16
+					height: 16
+					source: "../../assets/icons/export.svg"
+				}
+			}
 		}
 	}
 
@@ -304,12 +337,12 @@ Window {
 				clip: true
 
 
-			    gradient: Gradient {
-			        GradientStop { position: 0.0; color: "#00000000" }
-			        GradientStop { position: 1.0; color: "#26000000" }
-			    }
+				gradient: Gradient {
+					GradientStop { position: 0.0; color: "#00000000" }
+					GradientStop { position: 1.0; color: "#26000000" }
+				}
 
-			    Viewport { id: viewport ; }
+				Viewport { id: viewport ; }
 			}
 
 			// Inspector
@@ -337,15 +370,15 @@ Window {
 		}
 	}
 onVisibleChanged: {
-    console.warn("[Window] visible:", visible)
+	console.warn("[Window] visible:", visible)
 }
 
 onClosing: {
-    console.warn("[Window] closing")
+	console.warn("[Window] closing")
 }
 
 Component.onDestruction: {
-    console.warn("[Window] destroyed")
+	console.warn("[Window] destroyed")
 }
 
 }

@@ -4,24 +4,26 @@
 <context>
     <name>AssetLibrary</name>
     <message>
-        <location filename="../editor/AssetLibrary.qml" line="58"/>
+        <location filename="../editor/AssetLibrary.qml" line="60"/>
         <source>Master</source>
         <translation>マスター</translation>
     </message>
     <message>
-        <location filename="../editor/AssetLibrary.qml" line="117"/>
+        <location filename="../editor/AssetLibrary.qml" line="119"/>
         <source>Import</source>
         <translation>読み込み</translation>
     </message>
     <message>
-        <location filename="../editor/AssetLibrary.qml" line="192"/>
+        <location filename="../editor/AssetLibrary.qml" line="194"/>
         <source>Import New</source>
         <translation>メディア読み込み</translation>
     </message>
-    <message>
-        <location filename="../editor/AssetLibrary.qml" line="204"/>
-        <source>Total assets imported: 0</source>
-        <translation type="unfinished">全てのメディア読み込んだのは</translation>
+    <message numerus="yes">
+        <location filename="../editor/AssetLibrary.qml" line="206"/>
+        <source>Total assets imported: %n</source>
+        <translation>
+            <numerusform>メディア：%n</numerusform>
+        </translation>
     </message>
 </context>
 <context>

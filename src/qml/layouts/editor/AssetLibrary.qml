@@ -15,6 +15,8 @@ Column {
 	height: parent.height
 	clip: true
 
+	property int assetCount: 0
+
 	Item {
 		id: functionsAL
 
@@ -201,7 +203,7 @@ Column {
 
 
 				Text {
-					text: qsTr("Total assets imported: 0")
+					text: qsTr("Total assets imported: %n", "", assetCount)
 					color: Reimei.textColor
 					font.pixelSize: 10
 					x: parent.width - width

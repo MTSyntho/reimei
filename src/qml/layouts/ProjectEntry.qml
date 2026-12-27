@@ -20,14 +20,14 @@ Button {
 	}
 
 	onClicked: {
-	    editorWindowInstance = editorWindow.createObject()
+		editorWindowInstance = editorWindow.createObject()
 
-	    if (editorWindowInstance) {
-	        editorWindowInstance.show()
-	        mainWindow.close()
-	    } else {
-	        console.error("Failed to create editor:", editorWindow.errorString())
-	    }
+		if (editorWindowInstance) {
+			editorWindowInstance.show()
+			mainWindow.close()
+		} else {
+			console.error("Failed to create editor:", editorWindow.errorString())
+		}
 	}
 
 
@@ -55,9 +55,9 @@ Button {
 			border.width: 1
 
 			gradient: Gradient {
-		        GradientStop { position: 0.0; color: Reimei.placeholderGradientColor1 }
-		        GradientStop { position: 1.0; color: Reimei.placeholderGradientColor2 }
-		    }
+				GradientStop { position: 0.0; color: Reimei.placeholderGradientColor1 }
+				GradientStop { position: 1.0; color: Reimei.placeholderGradientColor2 }
+			}
 
 			OpacityMask {
 				width: 162

@@ -167,14 +167,20 @@ Window {
 				rightPadding: 10
 
 				background: Rectangle {
-					color: "#00ffffff"
+					color: parent.down ? "#15000000" : parent.hovered ? "#0Cffffff" : "#00ffffff"
+					Behavior on color {
+						ColorAnimation {
+							easing.type: Easing.OutQuart
+							duration: 250
+						}
+					}
 					// color: "#0Cffffff"
 				}
 
 				contentItem: Text {
     				text: qsTr("File")
 					color: Reimei.textColor
-					font.pixelSize: 12
+					font.pixelSize: parent.hovered ? 13 : 12
 					font.family: plusJakarta.name
 					horizontalAlignment: Text.AlignHCenter
 					verticalAlignment: Text.AlignVCenter
@@ -189,13 +195,19 @@ Window {
 				rightPadding: 10
 
 				background: Rectangle {
-					color: "#00ffffff"
+					color: parent.down ? "#15000000" : parent.hovered ? "#0Cffffff" : "#00ffffff"
+					Behavior on color {
+						ColorAnimation {
+							easing.type: Easing.OutQuart
+							duration: 250
+						}
+					}
 				}
 
 				contentItem: Text {
     				text: qsTr("Edit")
 					color: Reimei.textColor
-					font.pixelSize: 12
+					font.pixelSize: parent.hovered ? 13 : 12
 					font.family: plusJakarta.name
 					horizontalAlignment: Text.AlignHCenter
 					verticalAlignment: Text.AlignVCenter
@@ -210,13 +222,19 @@ Window {
 				rightPadding: 10
 
 				background: Rectangle {
-					color: "#00ffffff"
+					color: parent.down ? "#15000000" : parent.hovered ? "#0Cffffff" : "#00ffffff"
+					Behavior on color {
+						ColorAnimation {
+							easing.type: Easing.OutQuart
+							duration: 250
+						}
+					}
 				}
 
 				contentItem: Text {
     				text: qsTr("View")
 					color: Reimei.textColor
-					font.pixelSize: 12
+					font.pixelSize: parent.hovered ? 13 : 12
 					font.family: plusJakarta.name
 					horizontalAlignment: Text.AlignHCenter
 					verticalAlignment: Text.AlignVCenter
@@ -256,28 +274,42 @@ Window {
 			}	
 		}
 
-		Rectangle {
-			width: 90
+		Button {
+			// width: 90
+			implicitWidth: Math.max( 60, implicitContentWidth + leftPadding + rightPadding )
+			leftPadding: 15
+			rightPadding: 15
+
 			height: parent.height
-			color: "#0Cffffff"
-			x: parent.width - width
+			// color: "#0Cffffff"
+			anchors.right: parent.right
 
-			Row {
-				spacing: 4
-					anchors.verticalCenter: parent.verticalCenter
-					anchors.horizontalCenter: parent.horizontalCenter
+			background: Rectangle {
+				color: "#0Cffffff"
+			}
 
-				Text {
-					text: qsTr("Export")
-					color: Reimei.textColor
-					font.pixelSize: 12
-					font.family: plusJakarta.name
-				}
+			contentItem: Item {
+				// anchors.fill: parent
+				implicitWidth: exportBtnContent.implicitWidth
+				implicitHeight: exportBtnContent.implicitHeight
 
-				Image {
-					width: 16
-					height: 16
-					source: "../../assets/icons/export.svg"
+				Row {
+					id: exportBtnContent
+					spacing: 4
+					anchors.centerIn: parent
+
+					Text {
+						text: qsTr("Export")
+						color: Reimei.textColor
+						font.pixelSize: 12
+						font.family: plusJakarta.name
+					}
+
+					Image {
+						width: 16
+						height: 16
+						source: "../../assets/icons/export.svg"
+					}
 				}
 			}
 		}

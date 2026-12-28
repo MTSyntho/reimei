@@ -80,11 +80,11 @@ Window {
 		}
 
 		function backFrame() {
-			ProjectState.currentTick = ProjectState.currentTick - ProjectState.ticksPerFrame
+			ProjectState.currentTick = Math.max( 0, ProjectState.currentTick - ProjectState.ticksPerFrame )
 		}
 
 		function forwardFrame() {
-			ProjectState.currentTick = ProjectState.currentTick + ProjectState.ticksPerFrame
+			ProjectState.currentTick = Math.min( ProjectState.projectTicks, ProjectState.currentTick + ProjectState.ticksPerFrame )
 		}
 
 		function skipBack() {

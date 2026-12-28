@@ -221,7 +221,7 @@ Window {
 
 		Text {
 			text: qsTr("Last save was @ 25:00")
-			color: "#2Dffffff"
+			color: "#5Fffffff"
 			font.pixelSize: 10
 			font.family: plusJakarta.name
 			font.weight: Font.ExtraLight
@@ -248,13 +248,20 @@ Window {
 			anchors.right: parent.right
 
 			background: Rectangle {
-				color: "#0Cffffff"
+				color: parent.down ? "#15000000" : parent.hovered ? "#1Fffffff" : "#0Cffffff"
+				Behavior on color {
+					ColorAnimation {
+						easing.type: Easing.OutQuart
+						duration: 150
+					}
+				}
 			}
 
 			contentItem: Item {
 				// anchors.fill: parent
 				implicitWidth: exportBtnContent.implicitWidth
 				implicitHeight: exportBtnContent.implicitHeight
+
 
 				Row {
 					id: exportBtnContent
@@ -273,6 +280,7 @@ Window {
 						height: 16
 						source: "../../assets/icons/export.svg"
 					}
+
 				}
 			}
 		}

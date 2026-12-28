@@ -13,29 +13,44 @@ Rectangle {
 
 	readonly property var clipLength: Reimei.clipLength
 	readonly property real zoom: zoomSlider.value
-	// property real projectLength: Global.projectLength
-	// property real currentTime: Global.currentTime
+	// property real projectLength: ProjectState.projectLength
+	// property real currentTime: ProjectState.currentTime
 
 	property var selectedClips
 
 	Component { id: trackDataPlaceholder ; ListModel {} }
 	Component { id: trackPlaceholder ; Track {} }
 
-	Timer {
-		id: playerHeadTimer
-		interval: ( 1 / Global.frameRate ) * 1000
-		repeat: true
-		running: isPlaying ? true : false
+	// Timer {
+	// 	id: playerHeadTimer
+	// 	interval: ( 1 / ProjectState.frameRate ) * 1000
+	// 	repeat: true
+	// 	running: ProjectState.isPlaying ? true : false
 
-		onTriggered: {
-			Global.currentTime += interval / 1000
+	// 	onTriggered: {
+	// 		ProjectState.currentTime += interval / 1000
 
-			if (Global.currentTime >= Global.projectLength) {
-				Global.currentTime = 0
-				isPlaying = false
-			}
-		}
+	// 		if (ProjectState.currentTime >= ProjectState.projectLength) {
+	// 			ProjectState.currentTime = 0
+	// 			ProjectState.isPlaying = false
+	// 		}
+	// 	}
+	// }
+
+	FrameAnimation {
+	    id: playerHeadAnimation
+	    running: ProjectState.isPlaying
+
+	    onTriggered: {
+	        ProjectState.currentTick += frameTime * Reimei.ticksPerSecond
+
+	        if (ProjectState.currentTick >= ProjectState.projectTicks) {
+	            ProjectState.currentTick = 0
+	            ProjectState.isPlaying = false
+	        }
+	    }
 	}
+
 
 	// Item {
 	// 	id: videoTime
@@ -66,7 +81,7 @@ Rectangle {
 
 			Text {
 				id: displayVideoTime
-				text: playbackState.getFormattedTime(Global.currentTime) + " / " + playbackState.getFormattedTime(Global.projectLength)
+				text: playbackProjectState.getFormattedTime(ProjectState.currentTime) + " / " + playbackProjectState.getFormattedTime(ProjectState.projectLength)
 				// text: "jikan" // im trying to fix the strange crashes from playback. apparently this text element is the cause? ( update: check HomeWindow )
 				anchors.centerIn: parent
 				color: Reimei.textColor
@@ -90,7 +105,7 @@ Rectangle {
 				clip: true
 
 				// contentWidth: 4096
-				contentWidth: ( ( Global.projectLength + 2 ) * clipLength ) * zoom
+				contentWidth: ( ( ProjectState.projectLength + 2 ) * clipLength ) * zoom
 				contentHeight: timelineColumn.height
 
 				TimeRuler { id: timeRuler }
@@ -250,7 +265,7 @@ Rectangle {
 // }
 	Component.onCompleted: {
 		var projectData = JSON.parse(dummyData);
-		var longestEndTime = 0;
+		var longestEndTick = 0;
 		// dummyData.forEach(function(index) {
 
 		// })
@@ -262,20 +277,20 @@ Rectangle {
 
 		    for (var l = 0; l < trackData.length; l++) {
 		        var clip = trackData[l]
-		        var endTime = clip.clipPosition + clip.clipDuration
+		        var endTick = clip.clipPosition + clip.clipDuration
 
-		        if (endTime > longestEndTime)
-		            longestEndTime = endTime
+		        if (endTick > longestEndTick)
+		            longestEndTick = endTick
 		    }
 
 			track.load(trackData);
 			track.isOddNumberedTrack = i % 2 !== 0;
 		}
 
-	    Global.projectLength = longestEndTime;
-	    // Global.projectLength = 100;
+	    ProjectState.projectTicks = longestEndTick;
+	    // ProjectState.projectLength = 100;
 
-	    console.log("projectLength:", Global.projectLength)
+	    console.log("projectLength:", ProjectState.projectLength)
 	    console.log("clipLength:", clipLength)
 	    console.log("zoom:", zoom)
 	    console.log("contentWidth:", timelineViewport.contentWidth)

@@ -10,13 +10,14 @@ Button {
 	property string time: "25:00"
 	property string preview
 
-	width: parent.width
-	height: parent.height
+	width: 162
+	height: childrenRect.height
 
 	background: Rectangle {
 		width: parent.width
 		height: parent.height
-		color: "#00ffffff"
+		color: parent.down ? "#15000000" : parent.hovered ? "#0Cffffff" : "#00ffffff"
+		radius: 12
 	}
 
 	onClicked: {

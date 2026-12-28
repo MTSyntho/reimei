@@ -22,6 +22,10 @@ Window {
 	property var editorWindowInstance: null
 
 
+	CreateProjectDialog {
+		id: createProjectDialog
+	}
+
 
 	// LoadFonts {}
 
@@ -68,10 +72,11 @@ Window {
 			}
 		}
 
-		Row {
+		Item {
 			x: 42
 			y: 72
 			width: parent.width - 84
+			height: 32
 
 			Text {
 				text: qsTr("My Projects")
@@ -81,27 +86,49 @@ Window {
 				font.family: plusJakarta.name
 			}
 
-			Rectangle {
+			Button {
 				width: 100
-				height: 22
-				border.width: 1
-				border.color: "#20ffffff"
-				color: "transparent"
-				radius: 6
-				x: parent.width - width
+				height: 22	
 
-				anchors.verticalCenter: parent.verticalCenter
+				anchors.right: parent.right
+				anchors.verticalCenter: parent.verticalCenter	
+				scale: down ? 0.95 : hovered ? 1.05 : 1
 
-
-				Text {
-					text: qsTr("Create New")
-					color: Reimei.textColor
-					font.pixelSize: 10
-					font.family: plusJakarta.name
-					anchors.centerIn: parent
-
+				Behavior on scale {
+					NumberAnimation {
+						easing.type: Easing.OutQuart
+						duration: 250
+					}
 				}
+
+				onClicked: {
+					createProjectDialog.opacity = 1
+				}
+				
+				background: Rectangle {
+					border.width: 1
+					border.color: "#20ffffff"
+					color: parent.down ? "#15000000" : parent.hovered ? "#0Cffffff" : "transparent"
+					radius: 6
+
+					Behavior on color {
+						ColorAnimation {
+							easing.type: Easing.OutQuart
+							duration: 250
+						}
+					}
+
+					Text {
+						text: qsTr("Create New  +")
+						color: Reimei.textColor
+						font.pixelSize: 10
+						font.family: plusJakarta.name
+						anchors.centerIn: parent
+
+					}
+				}	
 			}
+
 		}
 
 		Rectangle {
@@ -169,7 +196,7 @@ Window {
 			cellWidth: 221.75
 			cellHeight: 240.67
 
-			delegate: ProjectEntry { name: projectName ; time: projectSaveDate ; preview: projectPreview }
+			delegate: ProjectEntry { name: projectName ; time: projectSaveDate ; preview: projectPreview; }
 
 			ScrollBar.vertical: ScrollBar {
 				policy: ScrollBar.AsNeeded

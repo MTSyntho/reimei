@@ -21,4 +21,5 @@ QtObject {
     readonly property color placeholderGradientColor2: "#000000"
 
     readonly property real clipLength: 80 // Length of clip in pixels for 1 second of time
+    readonly property real ticksPerSecond: 705600000
 }

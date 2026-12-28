@@ -39,32 +39,32 @@
         <translation>れいめい</translation>
     </message>
     <message>
-        <location filename="../editor/EditorWindow.qml" line="153"/>
+        <location filename="../editor/EditorWindow.qml" line="181"/>
         <source>File</source>
         <translation>ファイル</translation>
     </message>
     <message>
-        <location filename="../editor/EditorWindow.qml" line="169"/>
+        <location filename="../editor/EditorWindow.qml" line="208"/>
         <source>Edit</source>
         <translation>編集</translation>
     </message>
     <message>
-        <location filename="../editor/EditorWindow.qml" line="184"/>
+        <location filename="../editor/EditorWindow.qml" line="235"/>
         <source>View</source>
         <translation>表示</translation>
     </message>
     <message>
-        <location filename="../editor/EditorWindow.qml" line="195"/>
+        <location filename="../editor/EditorWindow.qml" line="246"/>
         <source>Project Name</source>
         <translation>プロジェクト名</translation>
     </message>
     <message>
-        <location filename="../editor/EditorWindow.qml" line="209"/>
+        <location filename="../editor/EditorWindow.qml" line="260"/>
         <source>Last save was @ 25:00</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../editor/EditorWindow.qml" line="238"/>
+        <location filename="../editor/EditorWindow.qml" line="302"/>
         <source>Export</source>
         <translation>出力</translation>
     </message>
@@ -88,14 +88,18 @@
     </message>
     <message>
         <location filename="../HomeWindow.qml" line="97"/>
+        <source>Create New  +</source>
+        <translation type="unfinished">新規プロジェクト  +</translation>
+    </message>
+    <message>
         <source>Create New</source>
-        <translation>新規プロジェクト</translation>
+        <translation type="vanished">新規プロジェクト</translation>
     </message>
 </context>
 <context>
     <name>ProjectEntry</name>
     <message>
-        <location filename="../ProjectEntry.qml" line="87"/>
+        <location filename="../ProjectEntry.qml" line="88"/>
         <source>Last edited: 25:00</source>
         <translation type="unfinished">最後の</translation>
     </message>

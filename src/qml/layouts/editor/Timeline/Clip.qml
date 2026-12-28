@@ -21,10 +21,11 @@ Item {
 	property bool isTrimLeft: false
 	property bool isDragged: false
 
-	readonly property real minimumDuration: ( 1 / Global.frameRate )
+	// readonly property real minimumDuration: ( 1 / ProjectState.frameRate )
+	readonly property real minimumDuration: ( Reimei.ticksPerSecond / ProjectState.frameRate )
 
-	x: (position * clipLength) * zoom
-	width: (duration * clipLength) * zoom
+	x: ( ( position / Reimei.ticksPerSecond )  * clipLength ) * zoom
+	width: ( ( duration / Reimei.ticksPerSecond )  * clipLength ) * zoom
 	height: 85
 
 	Rectangle {
@@ -141,7 +142,7 @@ Item {
 		}
 
 		Text {
-			text: playbackState.getFormattedTime(duration)
+			text: playbackProjectState.getFormattedTime(duration)
 			color: Reimei.clipTextColor
 			font.pixelSize: Reimei.clipFontSize
 			x: clipTextName.x + clipTextName.width + 6

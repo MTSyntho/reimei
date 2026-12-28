@@ -44,12 +44,14 @@ Canvas {
         anchors.fill: parent
         preventStealing: true
 
-        onClicked: function(mouse) {
-            Global.currentTime = ( mouse.x + timelineViewport.contentX ) / ( clipLength * zoom )
+        onClicked: function(mouse) { //  
+            let seconds = ( mouse.x + timelineViewport.contentX ) / ( clipLength * zoom )
+            ProjectState.currentTick = seconds * Reimei.ticksPerSecond // i normally write these expressions in one line but wow...i just had to split it-
         }
 
         onPositionChanged: function(mouse) {
-            Global.currentTime = ( mouse.x + timelineViewport.contentX ) / ( clipLength * zoom )
+            let seconds = ( mouse.x + timelineViewport.contentX ) / ( clipLength * zoom )
+            ProjectState.currentTick = seconds * Reimei.ticksPerSecond
         }
     }
 }

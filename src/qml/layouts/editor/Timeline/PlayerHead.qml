@@ -9,14 +9,14 @@ Item {
 	width: 4
 	height: parent.height
 
-	x: ( Global.currentTime * clipLength ) * zoom
+	x: ( ProjectState.currentTime * clipLength ) * zoom
 
 	Rectangle {
 		id: playerHeadTrail
-		width: isPlaying ? 32 : 0
+		width: ProjectState.isPlaying ? 32 : 0
 		height: parent.height
 		color: "#00ffffff"
-		x: isPlaying ? -30 : 0
+		x: ProjectState.isPlaying ? -30 : 0
 		opacity: 0.2
 
 		Behavior on width {

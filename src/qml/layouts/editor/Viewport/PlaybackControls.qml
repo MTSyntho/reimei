@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Window
 import QtQuick.Layouts
+import Reimei
 
 Row {
 	spacing: 22
@@ -11,22 +12,22 @@ Row {
 	Shortcut {
 	    sequence: "Space"
 	    onActivated: {
-	        if (isPlaying) {
-	            playbackState.pause()
+	        if (ProjectState.isPlaying) {
+	            playbackProjectState.pause()
 	        } else {
-	            playbackState.play()
+	            playbackProjectState.play()
 	        }
 	    }
 	}
 
 	Shortcut {
 	    sequence: "Left"
-	    onActivated: playbackState.skipBack()
+	    onActivated: playbackProjectState.skipBack()
 	}
 
 	Shortcut {
 	    sequence: "Right"
-	    onActivated: playbackState.skipForward()
+	    onActivated: playbackProjectState.skipForward()
 	}
 
 	Button {
@@ -36,7 +37,7 @@ Row {
 		anchors.verticalCenter: parent.verticalCenter
 
 		onPressed: {
-			playbackState.skipBack()
+			playbackProjectState.skipBack()
 		}
 
 		background: Rectangle {
@@ -59,7 +60,7 @@ Row {
 		focusPolicy: Qt.NoFocus
 
 		onPressed: {
-			playbackState.backFrame()
+			playbackProjectState.backFrame()
 		}
 
 		background: Rectangle {
@@ -90,9 +91,9 @@ Row {
 
 		onCheckedChanged: {
 			if (checked) {
-				playbackState.play()
+				playbackProjectState.play()
 			} else {
-				playbackState.pause()
+				playbackProjectState.pause()
 			}
 
 		}
@@ -101,7 +102,7 @@ Row {
             anchors.centerIn: parent
             width: parent.width
             height: parent.height
-            source: isPlaying ? "../../../assets/playbackControls/pause.svg" : "../../../assets/playbackControls/play.svg" 
+            source: ProjectState.isPlaying ? "../../../assets/playbackControls/pause.svg" : "../../../assets/playbackControls/play.svg" 
         }
 	}
 	
@@ -111,7 +112,7 @@ Row {
 		focusPolicy: Qt.NoFocus
 
 		onPressed: {
-			playbackState.forwardFrame()
+			playbackProjectState.forwardFrame()
 		}
 
 		background: Rectangle {
@@ -135,7 +136,7 @@ Row {
 		anchors.verticalCenter: parent.verticalCenter
 
 		onPressed: {
-			playbackState.skipForward()
+			playbackProjectState.skipForward()
 		}
 
 		background: Rectangle {

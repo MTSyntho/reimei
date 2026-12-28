@@ -24,14 +24,18 @@ Column {
 	Slider {
 		id: videoProgressbar
 		from: 0
-		value: Global.currentTime
-		to: Global.projectLength
+		value: ProjectState.currentTime
+		to: ProjectState.projectLength
 
 		width: parent.width * 0.86
 		anchors.horizontalCenter: parent.horizontalCenter
 
-		onPositionChanged: {
-			Global.currentTime = value
+		// onPositionChanged: { // ts made a binding loop...
+		// 	ProjectState.currentTick = value * Reimei.ticksPerSecond 
+		// }
+
+		onMoved: {
+			ProjectState.currentTick = value * Reimei.ticksPerSecond
 		}
 
 		background: Rectangle {

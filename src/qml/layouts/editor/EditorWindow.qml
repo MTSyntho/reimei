@@ -16,40 +16,40 @@ Window {
 	minimumWidth: 800
 	color: Reimei.backgroundColor
 
-	property bool isPlaying: false
 	readonly property var dummyData: '
-		{
-			"name": "Dummy Project",  
-			"lastSave": "25:00",
-			"tracks": [
-				[
-					{
-						"clipName": "Clip1.mp4",
-						"clipPosition": 0.4,
-						"clipDuration": 3
-					},
-					{
-						"clipName": "Clip the second coming.mp4",
-						"clipPosition": 12,
-						"clipDuration": 7
-					}
-				],
-				[
-					{
-						"clipName": "osszzu.mp4",
-						"clipPosition": 3.5,
-						"clipDuration": 13
-					}
-				],
-				[
-					{
-						"clipName": "osu.mp4",
-						"clipPosition": 3.5,
-						"clipDuration": 13
-					}
-				]
-			]
-		}'
+	    {
+	        "name": "Dummy Project",  
+	        "lastSave": "25:00",
+	        "tracks": [
+	            [
+	                {
+	                    "clipName": "Clip1.mp4",
+	                    "clipPosition": 282240000,
+	                    "clipDuration": 2116800000
+	                },
+	                {
+	                    "clipName": "Clip the second coming.mp4",
+	                    "clipPosition": 8467200000,
+	                    "clipDuration": 4939200000
+	                }
+	            ],
+	            [
+	                {
+	                    "clipName": "osszzu.mp4",
+	                    "clipPosition": 2469600000,
+	                    "clipDuration": 9172800000
+	                }
+	            ],
+	            [
+	                {
+	                    "clipName": "osu.mp4",
+	                    "clipPosition": 2469600000,
+	                    "clipDuration": 9172800000
+	                }
+	            ]
+	        ]
+	    }'
+
 
 	FontLoader { 
 		id: instrumentSans
@@ -69,32 +69,32 @@ Window {
 	}
 
 	Item {
-		id: playbackState
+		id: playbackProjectState
 
 		function play() {
-			isPlaying = true;
+			ProjectState.isPlaying = true;
 		}
 
 		function pause() {
-			isPlaying = false;
+			ProjectState.isPlaying = false;
 		}
 
 		function backFrame() {
-			Global.currentTime -= ( 1 / Global.frameRate )
+			ProjectState.currentTick -= ( 1 / ProjectState.frameRate )
 		}
 
 		function forwardFrame() {
-			Global.currentTime += ( 1 / Global.frameRate )
+			ProjectState.currentTime += ( 1 / ProjectState.frameRate )
 		}
 
 		function skipBack() {
-			// Global.currentTime -= 3
-			Global.currentTime = Math.max( 0, Global.currentTime - 3 )
+			// ProjectState.currentTime -= 3
+			ProjectState.currentTime = Math.max( 0, ProjectState.currentTime - 3 )
 		}
 
 		function skipForward() {
-			// Global.currentTime += 3
-			Global.currentTime = Math.min( Global.projectLength, Global.currentTime + 3 )
+			// ProjectState.currentTime += 3
+			ProjectState.currentTime = Math.min( ProjectState.projectLength, ProjectState.currentTime + 3 )
 		}
 
 		function getFormattedTime(seconds) {

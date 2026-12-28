@@ -56,13 +56,13 @@ Item {
 			}
 
 			onPositionChanged: function(mouse) {
-				let timeOffset = ( mapToItem( clip.parent, mouse.x, mouse.y ).x - clip.initialMouseX ) / ( clipLength * zoom )
+				let tickOffset = ( ( mapToItem( clip.parent, mouse.x, mouse.y ).x - clip.initialMouseX ) / ( clipLength * zoom ) ) * Reimei.ticksPerSecond
 
 				let maxTrim = Math.max( 0, clip.initialDuration - clip.minimumDuration ) // prevent going below 1 frame in length
-				timeOffset = Math.max( -clip.initialPosition, Math.min( maxTrim, timeOffset ) )
+				tickOffset = Math.max( -clip.initialPosition, Math.min( maxTrim, tickOffset ) )
 
-				clip.position = clip.initialPosition + timeOffset
-				clip.duration = clip.initialDuration - timeOffset
+				clip.position = clip.initialPosition + tickOffset
+				clip.duration = clip.initialDuration - tickOffset
 			}
 
 			onReleased: {
@@ -86,12 +86,12 @@ Item {
 			}
 
 			onPositionChanged: function(mouse) {
-				let timeOffset = ( mapToItem( clip.parent, mouse.x, mouse.y ).x - clip.initialMouseX ) / ( clipLength * zoom )
+				let tickOffset = ( ( mapToItem( clip.parent, mouse.x, mouse.y ).x - clip.initialMouseX ) / ( clipLength * zoom ) ) * Reimei.ticksPerSecond
 
 				let maxTrim = Math.max( 0, clip.initialDuration - clip.minimumDuration ) // prevent going below 1 frame in length
-				timeOffset = Math.max( clip.minimumDuration - clip.initialDuration, timeOffset )
+				tickOffset = ( Math.max( clip.minimumDuration - clip.initialDuration, tickOffset ) )
 
-				duration = initialDuration + timeOffset
+				duration = initialDuration + tickOffset
 			}
 		}
 

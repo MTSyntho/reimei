@@ -88,13 +88,11 @@ Window {
 		}
 
 		function skipBack() {
-			// ProjectState.currentTime -= 3
-			ProjectState.currentTime = Math.max( 0, ProjectState.currentTime - 3 )
+			ProjectState.currentTick = Math.max( 0, ProjectState.currentTick - ( Reimei.ticksPerSecond * 3 ) )
 		}
 
 		function skipForward() {
-			// ProjectState.currentTime += 3
-			ProjectState.currentTime = Math.min( ProjectState.projectLength, ProjectState.currentTime + 3 )
+			ProjectState.currentTick = Math.min( ProjectState.projectTicks, ProjectState.currentTick + ( Reimei.ticksPerSecond * 3 ) )
 		}
 
 		function getFormattedTime(seconds) {

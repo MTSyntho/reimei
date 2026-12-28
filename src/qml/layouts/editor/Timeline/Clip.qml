@@ -162,10 +162,9 @@ Item {
     MouseArea {
         anchors.fill: parent
         preventStealing: true
-			cursorShape: Qt.SizeHorCursor
+		cursorShape: Qt.SizeHorCursor
 
         onClicked: function(mouse) {
-        	// if (!isDragged) isSelected = !isSelected
         	if (isDragged) {
         		isDragged = false;
         		return
@@ -186,14 +185,13 @@ Item {
         onPositionChanged: function(mouse) {
         	if (!isSelected) return;
 
-
 	        let mouseDeltaX = mouseX - initialDragMouseX
 
 	        if ( Math.abs(mouseDeltaX) >= 5 ) isDragged = true // only triggers drag if dragged 5+ pixels.. unsure if ill keep this
 
         	// isDragged = true;
-        	let timeOffset = ( mapToItem( clip.parent, mouse.x, mouse.y).x - initialDragMouseX ) / ( clipLength * zoom )
-        	clip.position = Math.max( 0, initialDragPosition + timeOffset )
+        	let tickOffset = ( ( mapToItem( clip.parent, mouse.x, mouse.y).x - initialDragMouseX ) / ( clipLength * zoom ) ) * Reimei.ticksPerSecond
+        	clip.position = Math.max( 0, initialDragPosition + tickOffset )
         }
 
         // onReleased: {

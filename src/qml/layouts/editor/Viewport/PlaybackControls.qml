@@ -13,21 +13,21 @@ Row {
 	    sequence: "Space"
 	    onActivated: {
 	        if (ProjectState.isPlaying) {
-	            playbackProjectState.pause()
+	            ProjectState.pause()
 	        } else {
-	            playbackProjectState.play()
+	            ProjectState.play()
 	        }
 	    }
 	}
 
 	Shortcut {
 	    sequence: "Left"
-	    onActivated: playbackProjectState.skipBack()
+	    onActivated: ProjectState.skipBack()
 	}
 
 	Shortcut {
 	    sequence: "Right"
-	    onActivated: playbackProjectState.skipForward()
+	    onActivated: ProjectState.skipForward()
 	}
 
 	Button {
@@ -37,7 +37,7 @@ Row {
 		anchors.verticalCenter: parent.verticalCenter
 
 		onPressed: {
-			playbackProjectState.skipBack()
+			ProjectState.skipBack()
 		}
 
 		background: Rectangle {
@@ -60,7 +60,7 @@ Row {
 		focusPolicy: Qt.NoFocus
 
 		onPressed: {
-			playbackProjectState.backFrame()
+			ProjectState.backFrame()
 		}
 
 		background: Rectangle {
@@ -91,9 +91,9 @@ Row {
 
 		onCheckedChanged: {
 			if (checked) {
-				playbackProjectState.play()
+				ProjectState.play()
 			} else {
-				playbackProjectState.pause()
+				ProjectState.pause()
 			}
 
 		}
@@ -112,7 +112,7 @@ Row {
 		focusPolicy: Qt.NoFocus
 
 		onPressed: {
-			playbackProjectState.forwardFrame()
+			ProjectState.forwardFrame()
 		}
 
 		background: Rectangle {
@@ -136,7 +136,7 @@ Row {
 		anchors.verticalCenter: parent.verticalCenter
 
 		onPressed: {
-			playbackProjectState.skipForward()
+			ProjectState.skipForward()
 		}
 
 		background: Rectangle {

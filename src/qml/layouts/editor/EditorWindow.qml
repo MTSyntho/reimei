@@ -68,41 +68,6 @@ Window {
 		}
 	}
 
-	Item {
-		id: playbackProjectState
-
-		function play() {
-			ProjectState.isPlaying = true;
-		}
-
-		function pause() {
-			ProjectState.isPlaying = false;
-		}
-
-		function backFrame() {
-			ProjectState.currentTick = Math.max( 0, ProjectState.currentTick - ProjectState.ticksPerFrame )
-		}
-
-		function forwardFrame() {
-			ProjectState.currentTick = Math.min( ProjectState.projectTicks, ProjectState.currentTick + ProjectState.ticksPerFrame )
-		}
-
-		function skipBack() {
-			ProjectState.currentTick = Math.max( 0, ProjectState.currentTick - ( Reimei.ticksPerSecond * 3 ) )
-		}
-
-		function skipForward() {
-			ProjectState.currentTick = Math.min( ProjectState.projectTicks, ProjectState.currentTick + ( Reimei.ticksPerSecond * 3 ) )
-		}
-
-		function getFormattedTime(seconds) {
-			// return Math.floor(seconds / 60) + ":" + Math.floor(seconds % 60)
-			return ("0" + Math.floor(seconds / 3600)).slice(-2) + ":" + ("0" + Math.floor( ( seconds % 3600 ) / 60 )).slice(-2) + ":" + ("0" + Math.floor(seconds % 60)).slice(-2)
-		}
-
-	}
-
-
 	Rectangle {
 		id: titlebar
 		width: parent.width

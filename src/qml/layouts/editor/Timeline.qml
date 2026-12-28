@@ -81,7 +81,7 @@ Rectangle {
 
 			Text {
 				id: displayVideoTime
-				text: playbackProjectState.getFormattedTime(ProjectState.currentTime) + " / " + playbackProjectState.getFormattedTime(ProjectState.projectLength)
+				text: ProjectState.getFormattedTime(ProjectState.currentTime) + " / " + ProjectState.getFormattedTime(ProjectState.projectLength)
 				// text: "jikan" // im trying to fix the strange crashes from playback. apparently this text element is the cause? ( update: check HomeWindow )
 				anchors.centerIn: parent
 				color: Reimei.textColor

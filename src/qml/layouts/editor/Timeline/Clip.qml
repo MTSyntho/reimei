@@ -142,7 +142,7 @@ Item {
 		}
 
 		Text {
-			text: playbackProjectState.getFormattedTime(duration)
+			text: ProjectState.getFormattedTime(duration)
 			color: Reimei.clipTextColor
 			font.pixelSize: Reimei.clipFontSize
 			x: clipTextName.x + clipTextName.width + 6

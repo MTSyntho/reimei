@@ -13,7 +13,7 @@ Item {
 			"Video Rendering Progress",
 			Qt.resolvedUrl("RenderOverlay.qml"),
 			"#AA0000",
-			{ title: "Reimei", progress: 20 }
+			{ title: "Reimei", progress: RenderState.renderProgress }
 		)
 
 		// root.activity.image

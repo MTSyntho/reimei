@@ -2,3 +2,4 @@ module Reimei
 
 singleton Reimei 1.0 Reimei.qml
 singleton ProjectState 1.0 State.qml
+singleton RenderState 1.0 Render.qml

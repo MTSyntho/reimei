@@ -4,7 +4,6 @@ import QtQuick.Window
 import QtQuick.Layouts
 import Qt5Compat.GraphicalEffects
 import Reimei
-import Lunaria.PanelKit
 import "AssetLibrary"
 
 
@@ -16,8 +15,6 @@ Window {
 	height: 700
 	minimumWidth: 800
 	color: Reimei.backgroundColor
-
-	property var activity: null
 
 	readonly property var dummyData: '
 	    {
@@ -387,19 +384,9 @@ Window {
 		console.warn("[Window] destroyed")
 	}
 
-	Component.onCompleted: {
-		window.activity = Activities.registerActivity(
-			"Reimei",
-			"reimei-render",
-			"Video Rendering Progress",
-			Qt.resolvedUrl("RenderOverlay.qml"),
-			"#AA0000",
-			{ title: "Reimei", progress: 20 }
-		)
-
-		// window.activity.image
-
-
+	Loader {
+		id: panelKit
+		source: "Render/PanelKit.qml"
+		// Component.onCompleted:
 	}
-
 }

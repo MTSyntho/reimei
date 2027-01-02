@@ -23,7 +23,7 @@ ActivityOverlay {
 			}
 
 			Text {
-				text: "Reimei Editor"
+				text: qsTr("Reimei Editor")
 				font.pixelSize: 16
 				// font.weight: Font.SemiBold
 				color: "white"
@@ -34,13 +34,14 @@ ActivityOverlay {
 		Column {
 			width: parent.width
 			Text {
-				text: "Project Name"
+				text: qsTr("Project Name")
 				font.pixelSize: 16
 				color: "white"
 			}
 
 			Text {
-				text: "Rendering " + progress + "%"
+				text: qsTr("Rendering %n", "", progress) + "%"
+				// text: "Rendering " + progress + "%"
 				font.pixelSize: 12
 				color: "white"
 			}

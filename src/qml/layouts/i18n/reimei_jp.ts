@@ -27,44 +27,62 @@
     </message>
 </context>
 <context>
+    <name>CreateProjectDialog</name>
+    <message>
+        <location filename="../CreateProjectDialog.qml" line="60"/>
+        <source>Create a New Project</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../CreateProjectDialog.qml" line="66"/>
+        <source>Project Name</source>
+        <translation type="unfinished">プロジェクト名</translation>
+    </message>
+    <message>
+        <location filename="../CreateProjectDialog.qml" line="71"/>
+        <source>Enter a project name</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>EditorWindow</name>
     <message>
-        <location filename="../editor/EditorWindow.qml" line="12"/>
+        <location filename="../editor/EditorWindow.qml" line="13"/>
         <source>Reimei Editor</source>
         <translation type="unfinished">れいめい</translation>
     </message>
     <message>
-        <location filename="../editor/EditorWindow.qml" line="123"/>
+        <location filename="../editor/EditorWindow.qml" line="89"/>
         <source>Reimei</source>
         <translation>れいめい</translation>
     </message>
     <message>
-        <location filename="../editor/EditorWindow.qml" line="181"/>
+        <location filename="../editor/EditorWindow.qml" line="147"/>
         <source>File</source>
         <translation>ファイル</translation>
     </message>
     <message>
-        <location filename="../editor/EditorWindow.qml" line="208"/>
+        <location filename="../editor/EditorWindow.qml" line="174"/>
         <source>Edit</source>
         <translation>編集</translation>
     </message>
     <message>
-        <location filename="../editor/EditorWindow.qml" line="235"/>
+        <location filename="../editor/EditorWindow.qml" line="201"/>
         <source>View</source>
         <translation>表示</translation>
     </message>
     <message>
-        <location filename="../editor/EditorWindow.qml" line="246"/>
+        <location filename="../editor/EditorWindow.qml" line="212"/>
         <source>Project Name</source>
         <translation>プロジェクト名</translation>
     </message>
     <message>
-        <location filename="../editor/EditorWindow.qml" line="260"/>
+        <location filename="../editor/EditorWindow.qml" line="226"/>
         <source>Last save was @ 25:00</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../editor/EditorWindow.qml" line="302"/>
+        <location filename="../editor/EditorWindow.qml" line="275"/>
         <source>Export</source>
         <translation>出力</translation>
     </message>
@@ -77,17 +95,17 @@
         <translation type="unfinished">れいめい</translation>
     </message>
     <message>
-        <location filename="../HomeWindow.qml" line="62"/>
+        <location filename="../HomeWindow.qml" line="66"/>
         <source>Reimei</source>
         <translation>れいめい</translation>
     </message>
     <message>
-        <location filename="../HomeWindow.qml" line="77"/>
+        <location filename="../HomeWindow.qml" line="82"/>
         <source>My Projects</source>
         <translation>プロジェクト</translation>
     </message>
     <message>
-        <location filename="../HomeWindow.qml" line="97"/>
+        <location filename="../HomeWindow.qml" line="122"/>
         <source>Create New  +</source>
         <translation type="unfinished">新規プロジェクト  +</translation>
     </message>
@@ -102,6 +120,26 @@
         <location filename="../ProjectEntry.qml" line="88"/>
         <source>Last edited: 25:00</source>
         <translation type="unfinished">最後の</translation>
+    </message>
+</context>
+<context>
+    <name>RenderOverlay</name>
+    <message>
+        <location filename="../editor/RenderOverlay.qml" line="26"/>
+        <source>Reimei Editor</source>
+        <translation>れいめい</translation>
+    </message>
+    <message>
+        <location filename="../editor/RenderOverlay.qml" line="37"/>
+        <source>Project Name</source>
+        <translation>プロジェクト名</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../editor/RenderOverlay.qml" line="43"/>
+        <source>Rendering %n</source>
+        <translation type="unfinished">
+            <numerusform>出力している：%n</numerusform>
+        </translation>
     </message>
 </context>
 </TS>
